@@ -22,16 +22,12 @@ video{width:100%;max-height:85vh;background:#000;display:block}
 <body>
 <main>
 <video id="v" src="video.mp4" controls playsinline preload="metadata" hidden></video>
-<div id="wait">
-<h1>In Case of<br>Emergency</h1>
-<p style="margin-top:24px">O vídeo chega em breve.</p>
-</div>
 </main>
 <script>
 {
-  // Mostra o vídeo assim que existir um video.mp4 nesta pasta; até lá mostra a mensagem.
-  const v = document.getElementById('v'), w = document.getElementById('wait');
-  v.addEventListener('loadedmetadata', () => { v.hidden = false; w.hidden = true; });
+  // Mostra o vídeo assim que existir um video.mp4 nesta pasta.
+  const v = document.getElementById('v');
+  v.addEventListener('loadedmetadata', () => { v.hidden = false; });
 }
 </script>
 </body>
