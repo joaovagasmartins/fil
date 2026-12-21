@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#EEEDE8">
 <title>Para a Filipa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Reenie Beanie';src:url(reenie-beanie.woff2) format('woff2');font-display:block}
 :root{--bg:#EEEDE8;--ink:#A3262A;--paper:#F7F4EE;--env:#E6DED2;--env2:#DCD2C4}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
@@ -17,10 +16,8 @@ body{background:var(--bg);color:var(--ink);font-family:'Instrument Serif',Georgi
 .hide{opacity:0;pointer-events:none}
 
 /* Intro */
-.kicker{font-size:15px;letter-spacing:.22em;text-transform:uppercase}
-.title{font-size:clamp(34px,9vw,52px);line-height:1.05;text-align:center;font-weight:400}
-.title em{font-family:'Caveat',cursive;font-style:normal;font-weight:700;font-size:1.15em}
-.hint{font-family:'Caveat',cursive;font-size:26px;animation:pulse 1.8s ease-in-out infinite}
+.title{font-family:'Reenie Beanie',cursive;font-size:clamp(52px,14vw,76px);line-height:.95;text-align:center;font-weight:400;transform:rotate(-3deg)}
+.hint{font-family:'Reenie Beanie',cursive;font-size:36px;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 
 /* Envelope */
@@ -28,17 +25,16 @@ body{background:var(--bg);color:var(--ink);font-family:'Instrument Serif',Georgi
 .env:focus-visible{outline:2px solid var(--ink);outline-offset:8px}
 .back{position:absolute;inset:0;background:var(--env2);border-radius:4px;box-shadow:0 18px 40px -18px rgba(60,30,20,.45)}
 .letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s;z-index:1}
-.letter p{font-family:'Caveat',cursive;font-size:clamp(24px,7vw,32px);line-height:1.1}
-.letter small{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.letter{overflow:hidden;padding:0}
+.letter img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .front{position:absolute;inset:0;z-index:2;pointer-events:none}
 .front i{position:absolute;inset:0;background:var(--env)}
 .front .l{clip-path:polygon(0 0,52% 56%,0 100%)}
 .front .r{clip-path:polygon(100% 0,48% 56%,100% 100%)}
 .front .b{clip-path:polygon(0 100%,50% 48%,100% 100%);background:#E9E2D7}
 .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#E1D8CB;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:3;backface-visibility:hidden}
-.seal{position:absolute;left:50%;top:60%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--ink);display:grid;place-items:center;z-index:4;box-shadow:0 3px 8px rgba(80,10,10,.35);transition:opacity .3s ease,transform .3s ease}
-.seal svg{width:26px;height:26px}
-.open .seal{opacity:0;transform:scale(.6)}
+.seal{position:absolute;left:50%;top:60%;width:64px;height:60px;margin:-30px 0 0 -32px;border-radius:52% 48% 55% 45% / 47% 55% 45% 53%;color:#F7F4EE;font-family:'Reenie Beanie',cursive;font-size:36px;line-height:1;transform:rotate(-8deg);background:var(--ink);display:grid;place-items:center;z-index:4;box-shadow:0 3px 8px rgba(80,10,10,.35);transition:opacity .3s ease,transform .3s ease}
+.open .seal{opacity:0;transform:rotate(-8deg) scale(.6)}
 .open .flap{transform:rotateX(180deg);z-index:0}
 .open .letter{transform:translateY(-50%)}
 
@@ -51,16 +47,15 @@ video{width:100%;height:100%;object-fit:contain;display:block}
 <body>
 
 <section id="intro" class="screen">
-  <p class="kicker">Postal digital</p>
-  <h1 class="title">De <em>João</em><br>para <em>Filipa</em></h1>
+  <h1 class="title">de João,<br>para a Filipa</h1>
   <button id="env" class="env" aria-label="Abrir o postal">
     <span class="back"></span>
-    <span class="letter"><small>In case of emergency</small><p>lê isto com som</p></span>
+    <span class="letter"><img src="carta.jpg" alt=""></span>
     <span class="front"><i class="l"></i><i class="r"></i><i class="b"></i></span>
     <span class="flap"></span>
-    <span class="seal"><svg viewBox="0 0 24 24" fill="#F7F4EE" aria-hidden="true"><path d="M12 20.5C6 15.5 2.2 12 3 7.2 3.8 3.2 9.4 2.6 12 7.4c2.4-5 8.4-4 9 .2.6 4.4-3 8-9 12.9z"/></svg></span>
+    <span class="seal" aria-hidden="true">abre</span>
   </button>
-  <p class="hint" id="hint">toca para abrir</p>
+  <p class="hint" id="hint">toca no selo</p>
 </section>
 
 <section id="play" class="screen hide" aria-hidden="true">
