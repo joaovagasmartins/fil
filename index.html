@@ -10,40 +10,48 @@
 @font-face{font-family:'Reenie Beanie';src:url(reenie-beanie.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Caveat';src:url(caveat-700.woff2) format('woff2');font-weight:700;font-display:block}
 @font-face{font-family:'Instrument Serif';src:url(instrument-serif.woff2) format('woff2');font-display:block}
-:root{--bg:#EEEDE8;--ink:#A3262A;--paper:#F7F4EE;--env:#E6DED2;--env2:#DCD2C4}
+:root{--bg:#EEEDE8;--ink:#A3262A;--paper:#F1EDE2;--paper2:#E8E3D5;--lining:#2F2C3A;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .35  0 0 0 .26 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --fibre:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .37  0 0 0 0 .3  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:'Instrument Serif',Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;transition:opacity .8s ease}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;transition:opacity .8s ease}
 .hide{opacity:0;pointer-events:none}
 
-/* Intro */
+/* Título */
 .kicker{font-size:15px;letter-spacing:.22em;text-transform:uppercase}
 .title{font-size:clamp(34px,9vw,52px);line-height:1.05;text-align:center;font-weight:400}
 .title em{font-family:'Caveat',cursive;font-style:normal;font-weight:700;font-size:1.15em}
 .hint{font-family:'Reenie Beanie',cursive;font-size:36px;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 
-/* Envelope */
-.env{position:relative;width:min(84vw,340px);aspect-ratio:3/2;perspective:900px;cursor:pointer;background:none;border:0;padding:0;margin-top:96px;color:var(--ink);font:inherit}
-.env:focus-visible{outline:2px solid var(--ink);outline-offset:8px}
-.back{position:absolute;inset:0;background:var(--env2);border-radius:4px;box-shadow:0 18px 40px -18px rgba(60,30,20,.45)}
-.letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s;z-index:1}
-.letter{overflow:hidden;padding:0}
+/* Envelope de papel */
+.env{position:relative;width:min(78vw,320px);aspect-ratio:1/.92;margin-top:min(18vh,150px);background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;filter:drop-shadow(0 14px 18px rgba(70,55,40,.22)) drop-shadow(0 2px 3px rgba(70,55,40,.18))}
+.env:focus-visible{outline:2px solid var(--ink);outline-offset:10px}
+.env>span{display:block}
+.paper{background-color:var(--paper);background-image:var(--grain),var(--fibre);background-blend-mode:multiply}
+/* interior escuro + aba aberta (atrás da carta) */
+.back{position:absolute;inset:0;background:var(--paper2);transition:background .3s ease .2s;clip-path:polygon(0 1%,99% 0,100% 100%,0 99%)}
+.flap-up{position:absolute;left:0;right:0;bottom:99%;height:62%;transform-origin:bottom;transform:scaleY(0);transition:transform .45s ease .35s;clip-path:polygon(0 100%,47% 2%,52% 0,100% 100%);background-color:var(--paper2)}
+/* carta: só a parte de cima sai do envelope */
+.pocket{position:absolute;left:0;right:0;bottom:0;top:-160%;overflow:hidden;pointer-events:none}
+.letter{position:absolute;left:8%;right:8%;bottom:-4%;aspect-ratio:3/4.2;background:#F1EEE6;box-shadow:0 1px 4px rgba(0,0,0,.15);transform:translateY(70%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .75s}
 .letter img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.front{position:absolute;inset:0;z-index:2;pointer-events:none}
-.front i{position:absolute;inset:0;background:var(--env)}
-.front .l{clip-path:polygon(0 0,52% 56%,0 100%)}
-.front .r{clip-path:polygon(100% 0,48% 56%,100% 100%)}
-.front .b{clip-path:polygon(0 100%,50% 48%,100% 100%);background:#E9E2D7}
-.flap{position:absolute;left:0;right:0;top:0;height:60%;background:#E1D8CB;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:3;backface-visibility:hidden}
-.seal{position:absolute;left:50%;top:60%;width:64px;height:60px;margin:-30px 0 0 -32px;border-radius:52% 48% 55% 45% / 47% 55% 45% 53%;transform:rotate(-8deg);background:var(--ink);display:grid;place-items:center;z-index:4;box-shadow:0 3px 8px rgba(80,10,10,.35);transition:opacity .3s ease,transform .3s ease}
-.seal svg{width:34px;height:34px}
+/* frente com abertura em V */
+.front{position:absolute;inset:0;clip-path:polygon(0 34%,46% 60%,50% 61%,54% 60%,100% 33%,100% 100%,0 100%)}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(90,75,55,.13) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,rgba(90,75,55,.13) 50%,transparent 50.6%)}
+/* aba fechada */
+.flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;transition:transform .35s ease-in;clip-path:polygon(0 0,100% 0,53% 98%,50% 100%,47% 98%);background-color:var(--paper2)}
+.seal{position:absolute;left:50%;top:60%;width:58px;height:54px;margin:-27px 0 0 -29px;border-radius:52% 48% 55% 45% / 47% 55% 45% 53%;transform:rotate(-8deg);background:radial-gradient(circle at 38% 32%,#C23A3B,#8E1F23 70%);display:grid!important;place-items:center;box-shadow:0 3px 6px rgba(80,10,10,.35),inset 0 0 0 3px rgba(0,0,0,.08);transition:opacity .25s ease,transform .25s ease}
+.seal svg{width:28px;height:28px}
 .open .seal{opacity:0;transform:rotate(-8deg) scale(.6)}
-.open .flap{transform:rotateX(180deg);z-index:0}
-.open .letter{transform:translateY(-50%)}
+.open .flap{transform:rotateX(90deg)}
+.open .back{background:var(--lining)}
+.open .flap-up{transform:scaleY(1)}
+.open .letter{transform:translateY(-20%)}
 
-/* Video */
+/* Vídeo */
 #play{background:#000;gap:0;padding:0}
 video{width:100%;height:100%;object-fit:contain;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
@@ -56,10 +64,11 @@ video{width:100%;height:100%;object-fit:contain;display:block}
   <h1 class="title">De <em>João</em><br>para <em>Filipa</em></h1>
   <button id="env" class="env" aria-label="Abrir o postal">
     <span class="back"></span>
-    <span class="letter"><img src="carta.jpg" alt=""></span>
-    <span class="front"><i class="l"></i><i class="r"></i><i class="b"></i></span>
-    <span class="flap"></span>
-    <span class="seal"><svg viewBox="0 0 40 40" fill="#F7F4EE" aria-hidden="true"><path d="M20 4 L27 14 H23.5 L30 23 H25.5 L32 32 H8 L14.5 23 H10 L16.5 14 H13 Z"/><rect x="18" y="32" width="4" height="5" rx="1"/></svg></span>
+    <span class="flap-up paper"></span>
+    <span class="pocket"><span class="letter"><img src="carta.jpg" alt=""></span></span>
+    <span class="front paper"></span>
+    <span class="flap paper"></span>
+    <span class="seal"><svg viewBox="0 0 40 40" fill="#F4EFE6" aria-hidden="true"><path d="M20 4 L27 14 H23.5 L30 23 H25.5 L32 32 H8 L14.5 23 H10 L16.5 14 H13 Z"/><rect x="18" y="32" width="4" height="5" rx="1"/></svg></span>
   </button>
   <p class="hint" id="hint">toca para abrir</p>
 </section>
@@ -82,7 +91,7 @@ video{width:100%;height:100%;object-fit:contain;display:block}
     opened = true;
     env.classList.add('open');
     hint.style.visibility = 'hidden';
-    // Começa já a carregar/tocar no toque (o browser só deixa som depois de um toque).
+    // O toque desbloqueia o som; o vídeo começa depois da carta sair.
     v.muted = false;
     const p = v.play();
     if (p && p.then) p.then(() => v.pause()).catch(() => {});
@@ -92,7 +101,7 @@ video{width:100%;height:100%;object-fit:contain;display:block}
       play.removeAttribute('aria-hidden');
       v.currentTime = 0;
       v.play().catch(() => {});
-    }, 2300);
+    }, 2800);
   });
 }
 </script>
