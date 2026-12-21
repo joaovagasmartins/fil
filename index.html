@@ -2,32 +2,97 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Read this</title>
+<meta name="theme-color" content="#EEEDE8">
+<title>Para a Filipa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEEDE8;--ink:#A3262A}
-*{box-sizing:border-box}
+:root{--bg:#EEEDE8;--ink:#A3262A;--paper:#F7F4EE;--env:#E6DED2;--env2:#DCD2C4}
+*{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.4 'Instrument Serif',Georgia,serif;display:grid;place-items:center;padding:20px}
-main{width:100%;max-width:960px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
-h1{margin:0;font-weight:400;font-size:clamp(40px,9vw,72px);line-height:1;text-transform:uppercase}
-p{margin:0;font-size:clamp(22px,5vw,30px)}
-video{width:100%;max-height:85vh;background:#000;display:block}
-[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:'Instrument Serif',Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;transition:opacity .8s ease}
+.hide{opacity:0;pointer-events:none}
+
+/* Intro */
+.kicker{font-size:15px;letter-spacing:.22em;text-transform:uppercase}
+.title{font-size:clamp(34px,9vw,52px);line-height:1.05;text-align:center;font-weight:400}
+.title em{font-family:'Caveat',cursive;font-style:normal;font-weight:700;font-size:1.15em}
+.hint{font-family:'Caveat',cursive;font-size:26px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* Envelope */
+.env{position:relative;width:min(84vw,340px);aspect-ratio:3/2;perspective:900px;cursor:pointer;background:none;border:0;padding:0;margin-top:96px;color:var(--ink);font:inherit}
+.env:focus-visible{outline:2px solid var(--ink);outline-offset:8px}
+.back{position:absolute;inset:0;background:var(--env2);border-radius:4px;box-shadow:0 18px 40px -18px rgba(60,30,20,.45)}
+.letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s;z-index:1}
+.letter p{font-family:'Caveat',cursive;font-size:clamp(24px,7vw,32px);line-height:1.1}
+.letter small{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.front{position:absolute;inset:0;z-index:2;pointer-events:none}
+.front i{position:absolute;inset:0;background:var(--env)}
+.front .l{clip-path:polygon(0 0,52% 56%,0 100%)}
+.front .r{clip-path:polygon(100% 0,48% 56%,100% 100%)}
+.front .b{clip-path:polygon(0 100%,50% 48%,100% 100%);background:#E9E2D7}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;background:#E1D8CB;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:3;backface-visibility:hidden}
+.seal{position:absolute;left:50%;top:60%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--ink);display:grid;place-items:center;z-index:4;box-shadow:0 3px 8px rgba(80,10,10,.35);transition:opacity .3s ease,transform .3s ease}
+.seal svg{width:26px;height:26px}
+.open .seal{opacity:0;transform:scale(.6)}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .letter{transform:translateY(-50%)}
+
+/* Video */
+#play{background:#000;gap:0;padding:0}
+video{width:100%;height:100%;object-fit:contain;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
-<main>
-<video id="v" src="video.mp4" controls playsinline preload="metadata" hidden></video>
-</main>
+
+<section id="intro" class="screen">
+  <p class="kicker">Postal digital</p>
+  <h1 class="title">De <em>João</em><br>para <em>Filipa</em></h1>
+  <button id="env" class="env" aria-label="Abrir o postal">
+    <span class="back"></span>
+    <span class="letter"><small>In case of emergency</small><p>lê isto com som</p></span>
+    <span class="front"><i class="l"></i><i class="r"></i><i class="b"></i></span>
+    <span class="flap"></span>
+    <span class="seal"><svg viewBox="0 0 24 24" fill="#F7F4EE" aria-hidden="true"><path d="M12 20.5C6 15.5 2.2 12 3 7.2 3.8 3.2 9.4 2.6 12 7.4c2.4-5 8.4-4 9 .2.6 4.4-3 8-9 12.9z"/></svg></span>
+  </button>
+  <p class="hint" id="hint">toca para abrir</p>
+</section>
+
+<section id="play" class="screen hide" aria-hidden="true">
+  <video id="v" src="video.mp4" playsinline controls preload="auto"></video>
+</section>
+
 <script>
 {
-  // Mostra o vídeo assim que existir um video.mp4 nesta pasta.
+  const env = document.getElementById('env');
+  const intro = document.getElementById('intro');
+  const play = document.getElementById('play');
   const v = document.getElementById('v');
-  v.addEventListener('loadedmetadata', () => { v.hidden = false; });
+  const hint = document.getElementById('hint');
+  let opened = false;
+
+  env.addEventListener('click', () => {
+    if (opened) return;
+    opened = true;
+    env.classList.add('open');
+    hint.style.visibility = 'hidden';
+    // Começa já a carregar/tocar no toque (o browser só deixa som depois de um toque).
+    v.muted = false;
+    const p = v.play();
+    if (p && p.then) p.then(() => v.pause()).catch(() => {});
+    setTimeout(() => {
+      intro.classList.add('hide');
+      play.classList.remove('hide');
+      play.removeAttribute('aria-hidden');
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    }, 2300);
+  });
 }
 </script>
 </body>
